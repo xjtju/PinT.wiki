@@ -20,6 +20,7 @@ For details:
     - PBiCGStab : Biconjugate gradient stabilized method with precondictioner
   - Solver : the time integrator used by time parallel
     - NewtonSolver : the template of Newton-Raphson method
+    - DefaultSolver: the template for linear problem, if Newton-Raphson method is unnecessary.  
   - blas.f90   : common matrix calculations  
   - blascg.f90 : BiCG-specific calculations
 
