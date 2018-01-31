@@ -9,3 +9,9 @@ As a path finder of applying PinT to specific real-world computing problems, the
 As a performance testing tool to verify PinT in HPC environment, it provides a default performance counter based on the open-source library PMLib. Hardware counter, OpenMP/MPI hybrid mode, calculation/communication measurement are supported. You can activate the performance monitor as need.    
 
 As a teaching and experiment code base for parallel computing, it is designed very compactly and clearly. It is easy to be modified and extended. Students can work on higher concepts to implement parallel numerical algorithm without explicitly calling MPI routines, or tune the performance by directly modifying the MPI code and the OpenMP directives at lower concepts. 
+
+## contributors
+- Jian Xiao
+- Seigo Imamura
+- Mikio Iizuka
+- Kenji Ono
