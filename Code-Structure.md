@@ -1,4 +1,4 @@
-Source codes are organized as the following: 
+## Source codes are organized as the following: 
 
 ![](https://github.com/xjtju/PinT/blob/master/doc/images/Organization.png)
 
@@ -50,3 +50,10 @@ For details:
   - pfm.90/pfm_bd4.f90 : problem-specific matrix calculations
   - pfm.ini    : configuration file
   - pfm_main.cpp : main program entry
+
+------
+## Contributors
+- Jian Xiao
+- Seigo Imamura
+- Mikio Iizuka
+- Kenji Ono
