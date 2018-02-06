@@ -1,6 +1,6 @@
 ```
 ; PinT configuration file, 
-; thanks to .INI parser https://github.com/benhoyt/inih  
+; thanks the authors of the .INI parser at https://github.com/benhoyt/inih  
 ;
 ; There are not any assumptions about the measurement unit standard for all the physical variables used in the program. 
 ; You must be careful to make sure the physical UNIT consistency for specific problem. 
