@@ -17,12 +17,12 @@ ndim =  2        ; dimension number : 1,2,3. if ndim is not THREE, the unused di
                  ; the divided grid will become (deteriorate to) 2D (Z height is ONE).
                  ; the program can not be able to deal this situation correctly. 
 
-Tspan = 0.03     ; time domain 
-Nt = 30000       ; the time steps of the whole time domain serially if using fine solver
+Tspan = 0.06     ; time domain 
+Nt = 100000      ; the time steps of the whole time domain serially if using fine solver
 
-Xspan = 1.0      ; space domain, geographical size  
-Yspan = 1.0
-Zspan = 1.0
+Xspan = 1      ; space domain, geographical size  
+Yspan = 1 
+Zspan = 1 
 
 Nx = 100       ; the whole grid space size, all discrete cell numbers. 
 Ny = 100       ; NOTE: 
@@ -38,22 +38,24 @@ bc_val  = 0     ;  valid only when bc_type=0
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 [parareal]      ; PinT control parameter
                 ; Assert( tsnum * spnumx * spnumy * spnumz EQUALS the number of MPI processes ) 
-tsnum  = 4      ; the number of time partitions(slices), parallel processes along time domain 
+tsnum  = 1      ; the number of time partitions(slices), parallel processes along time domain 
                 
-spnumx = 1      ; the number of space partitions (CPU cores) in one time slice, x direction  
-spnumy = 1      ; y direction
+spnumx = 2      ; the number of space partitions (CPU cores) in one time slice, x direction  
+spnumy = 2      ; y direction
 spnumz = 1      ; z direction
 
 pipelined  = 0        ; pipeline Parareal is used or not, default is ZERO (not used) 
 kpar_limit = 99       ; for pipeline mode only, synchonization mode is the same with the time slices  
 skip_mode  = 0        ; for skip mode only, skip the previous time slices which fine solver has already evolved over  
                       ; default is ZERO (not used). the mode will skip useless receive/send only at current.  
-                      
-rfc_ = 50             ; fine steps / coarse steps, not the accuracy value of rfc in Parareal 
 
-converge_eps = 1.0e-6
-linear_solver = 0     ; default linear solver, 0: BiCG; 1: SOR; >1: NULL
-                      ; in practice, BiCG is more efficient than SOR
+relax_factor = 1.0    ; the relaxation factor to speed up the convergency, it should be less than 1.0.
+                      ; default value is ONE (no relaxation), details at (Shulin Wu, 2009, Parareal-Richardson Algorithm) 
+                      ; NOT yet activated at current version
+
+rfc_ = 5000            ; fine steps / coarse steps, not the accuracy value of rfc in Parareal 
+
+converge_eps = 1.0e-6 ; parareal convergency error limit 
 
 sml_res = 1.0e-36   ; the threshold for residual control. Due to the "Machine Epsilon" or rounding error, 
                     ; Sometimes, according to the parareal algorithm, 
@@ -62,6 +64,21 @@ sml_res = 1.0e-36   ; the threshold for residual control. Due to the "Machine Ep
                     ; but in practice, the calculation value is not ZERO, 
                     ; despite it is very small, it will has an unignorable impact on convergency due to  accumulating effect.
                     ; when residual is less than the threshold, res is regarded as ZERO.
+
+[linear_solver]       ; the default setttings for linear solver
+                      ; If there are multiple instances of solver without different setttings, you have to manually control them.
+ls_solver = 0         ; default linear solver, 0: BiCG; 1: SOR; >1: NULL. In practice, BiCG is more efficient than SOR
+ls_itmax = 30         ; linear solver's max iteration number
+ls_eps   = 1.0e-6     ; linear solver's convergency error limit 
+ls_abort = 0          ; when convergency condition is not satified, exit main program or not 
+ls_precond = 0        ; use preconditioner or not
+ls_relaxfactor = 1.4  ; the relaxation factor (omega) of SOR. 
+                      ; NOTE : the parameter controls both SOR as an independent solver or a preconditioner 
+                      ;   for the pfm example, the proper value is 1.4
+                      
+ls_eps_dynamic = 1    ; use dynamic eps or not, in order to reduce the useless iterations of linear_solver within the Newton solver  
+ls_eps_factor  = 1.2  ; dynamic eps decreasing factor  
+
 [monitor]
 debug_pre   = euler ; output file name prefix for debug or other uses. 8 chars limit.
                     ; all result data of the whole space domain can be aggregated and written into the file,
@@ -88,12 +105,11 @@ dump_init   = 0     ; ouput the initial values for debugging before starting, de
 
 fsolver = 2          ; Fine solver:   0: CN (default); 1: BD4 ; 2 : Forward Euler (be careful, unstable )
 csolver = 0          ; Coarse solver: 0: CN          ; 1: BD4 ; 
-newton_itmax = 10    ; the max iterations of Newton's Method
+newton_itmax = 100   ; the max iterations of Newton's Method
 theta = 0.5          ; 0.5: Crank-Nicolson; 0: Ex.Euler; 1: Im.Euler (Ex.Euler is unstable) 
 
 ac_dval = 1          ; Allen-Cahn equation, diffuse coefficient 
-ac_kval = 16000      ; related with the gradient of potential energy
-;ac_kval = 10000     
+ac_kval = 16000       ; related with the gradient of potential energy
+;ac_kval = 0     
 ac_beta = 0          ; beta=0, quickly reach the steady state without any movement  
 ;ac_beta = -0.128    ; left moving, if negative number, make sure no blank between the minus/- and number itself 
-```
