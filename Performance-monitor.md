@@ -8,7 +8,7 @@ PMLib provided several makefile templates for various platforms within its docum
 * The network communication time along the time parallel direction, including receiving and sending
 * The global residual and convergence check time
 
-The report of PMLib is as follows:
+The report of PMLib is intuitive.
 ```
 # PMlib Basic Report -------------------------------------------------------
 
@@ -60,7 +60,7 @@ The format and the contents of the report are as follows:
     * sdv : the standard deviation
     * avr/call : the consumed time for per calling
   * flop counts or byte counts : the quantity of computing or network communication 
-    * avr : average accumulated amount of computing or transferred data
+    * avr : average accumulated amount of computing or data transferring 
     * sdv ： the standard deviation
     * the speed of computing or the network communication
 * detail report (for each MPI process)
@@ -68,7 +68,9 @@ The format and the contents of the report are as follows:
    * call ： the number of monitored section being called
    * time[s] : the used time in the process
    * time[%] : the ratio of the used time in the current process to the maximal one in all the processes
-   * t wait[s] : the 
-   * t[s]/call；
-   * flop j msg：
-   * speed：
+   * t wait[s] : the idle time for waiting all other processes to complete the section
+   * t[s]/call :  average time for per call
+   * flop j msg : the quantity of computing or data transferring
+   * speed : the speed of computing or the throughput of data transferring
+
+You can also add any monitored section as needed, please see the example code in the ```Driver``` class.
