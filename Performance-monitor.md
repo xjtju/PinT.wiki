@@ -1,0 +1,3 @@
+The framework uses [PMLib](https://github.com/avr-aics-riken/PMlib) as its embedded profiling tool. It is an easily used performance monitor library. It records execution performance of a user code and reports the summary. It is able to use for both serial and parallel environments including hybrid(OpenMP & MPI) code.
+
+If using profiling, it is necessary to build PMLib firstly, and then use the compile option -D _PMLIB_ to activate it.
