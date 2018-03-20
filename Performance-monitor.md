@@ -53,7 +53,7 @@ Rank     5 :        5  6.061e+03   67.5  3.638e+01  1.212e+03  5.000e+05  8.249e
 The format and the contents of the report are as follows:
 * basic report
   * section label : the name of monitored operation
-  * call : the number of the operation being invoked
+  * call : the number of the monitored section being invoked
   * accumulated time[sec]：
     * avr : average accumulated time
     * avr[%] : the ratio of the whole time
@@ -63,3 +63,12 @@ The format and the contents of the report are as follows:
     * avr : average accumulated amount of computing or transferred data
     * sdv ： the standard deviation
     * the speed of computing or the network communication
+* detail report (for each MPI process)
+   * Header ID: MPI process rank ID
+   * call ： the number of monitored section being called
+   * time[s] : the used time in the process
+   * time[%] : the ratio of the used time in the current process to the maximal one in all the processes
+   * t wait[s] : the 
+   * t[s]/call；
+   * flop j msg：
+   * speed：
