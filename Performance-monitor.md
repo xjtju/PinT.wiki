@@ -8,7 +8,7 @@ PMLib provided several makefile templates for various platforms within its docum
 * The network communication time along the time parallel direction, including receiving and sending
 * The global residual and convergence check time
 
-The report of PMLib is as following:
+The report of PMLib is as follows:
 ```
 # PMlib Basic Report -------------------------------------------------------
 
@@ -50,3 +50,13 @@ Rank     3 :        5  6.061e+03   67.5  3.638e+01  1.212e+03  5.000e+05  8.249e
 Rank     4 :        5  6.061e+03   67.5  3.638e+01  1.212e+03  5.000e+05  8.249e+01 Flops
 Rank     5 :        5  6.061e+03   67.5  3.638e+01  1.212e+03  5.000e+05  8.249e+01 Flops
 ```
+The format and the contents of the report are as follows:
+* basic report
+  * section label : the name of monitored operation
+  * call : the number of the operation being invoked
+  * accumulated time[sec]：
+    * avr : average accumulated time
+    * avr[%] : the ratio of the whole time
+    * sdv : the standard deviation
+    * avr/call : the consumed time for per calling
+  
