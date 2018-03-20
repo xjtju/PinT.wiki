@@ -59,4 +59,7 @@ The format and the contents of the report are as follows:
     * avr[%] : the ratio of the whole time
     * sdv : the standard deviation
     * avr/call : the consumed time for per calling
-  
+  * flop counts or byte counts : the quantity of computing or network communication 
+    * avr : average accumulated amount of computing or transferred data
+    * sdv ： the standard deviation
+    * the speed of computing or the network communication
