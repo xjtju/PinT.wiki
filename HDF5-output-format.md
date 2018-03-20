@@ -1,0 +1,1 @@
+Some example scripts for reading and plotting the result data are located in the 'test' directory.
